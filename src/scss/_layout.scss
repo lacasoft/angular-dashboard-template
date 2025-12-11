@@ -1,0 +1,746 @@
+// =============================================================================
+// Angular Starter Template - Layout Styles
+// =============================================================================
+// Based on Sneat Design System
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// -----------------------------------------------------------------------------
+// Layout Wrapper
+// -----------------------------------------------------------------------------
+
+.layout-wrapper {
+  min-height: 100vh;
+  display: flex;
+}
+
+.layout-container {
+  display: flex;
+  flex: 1;
+  width: 100%;
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar Menu (Sneat Template Compatibility)
+// Main sidebar styles are in sidebar.component.scss
+// These are layout-level aliases for Sneat template compatibility
+// -----------------------------------------------------------------------------
+
+.layout-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: $sidebar-width;
+  z-index: $zindex-sidebar;
+  background-color: $sidebar-bg;
+  box-shadow: $sidebar-shadow;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform $transition-speed-slow $ease-out-smooth,
+    width $transition-speed-slow $ease-out-smooth;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include media-breakpoint-down(lg) {
+    transform: translateX(-100%);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    transform: translateX(0);
+  }
+}
+
+// Layout Overlay (Sneat Template Compatibility)
+.layout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($dark, 0.5);
+  z-index: $zindex-sidebar-overlay;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity $transition-speed $transition-function-out,
+    visibility $transition-speed $transition-function-out,
+    backdrop-filter $transition-speed $transition-function-out;
+
+  @include reduced-motion {
+    transition:
+      opacity $transition-speed-fast,
+      visibility $transition-speed-fast;
+  }
+
+  &.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @include media-breakpoint-down(lg) {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+}
+
+// App Brand/Logo
+.app-brand {
+  display: flex;
+  align-items: center;
+  padding: $spacer-4 $card-padding;
+  min-height: $navbar-height;
+}
+
+.app-brand-link {
+  display: flex;
+  align-items: center;
+  gap: $spacer-3;
+  color: $heading-color;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: $font-weight-semibold;
+  transition: opacity $transition-speed-fast $transition-function-out;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  &:hover {
+    color: $heading-color;
+    opacity: 0.8;
+  }
+
+  .app-brand-logo {
+    width: 32px;
+    height: 32px;
+    transition: transform $transition-speed-fast $ease-out-smooth;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .app-brand-icon {
+    font-size: 1.75rem;
+    color: $primary;
+    transition: transform $transition-speed-fast $ease-out-smooth;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  .app-brand-text {
+    font-size: 1.25rem;
+    font-weight: $font-weight-semibold;
+    color: $heading-color;
+  }
+
+  &:hover .app-brand-logo,
+  &:hover .app-brand-icon {
+    transform: scale(1.05);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+}
+
+// Menu Navigation
+.menu-inner {
+  list-style: none;
+  padding: $spacer-3 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+  @include custom-scrollbar;
+}
+
+.menu-item {
+  position: relative;
+  margin: $spacer-1 $spacer-3;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: $spacer-3;
+  padding: $menu-item-padding-y $menu-item-padding-x;
+  color: $body-color;
+  text-decoration: none;
+  border-radius: $menu-item-border-radius;
+  transition:
+    background-color $transition-speed-fast $transition-function-out,
+    color $transition-speed-fast $transition-function-out,
+    transform $transition-speed-instant $transition-function-out;
+
+  @include reduced-motion {
+    transition:
+      background-color $transition-speed-fast,
+      color $transition-speed-fast;
+  }
+
+  .menu-icon {
+    font-size: 1.25rem;
+    width: 1.5rem;
+    text-align: center;
+    flex-shrink: 0;
+    color: $text-muted;
+    transition:
+      color $transition-speed-fast $transition-function-out,
+      transform $transition-speed-fast $ease-out-smooth;
+
+    @include reduced-motion {
+      transition: color $transition-speed-fast;
+    }
+  }
+
+  .menu-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &:hover {
+    background-color: rgba($primary, 0.08);
+    color: $primary;
+    transform: translateX(2px);
+
+    @include reduced-motion {
+      transform: none;
+    }
+
+    .menu-icon {
+      color: $primary;
+      transform: scale($hover-icon-scale);
+
+      @include reduced-motion {
+        transform: none;
+      }
+    }
+  }
+}
+
+.menu-item.active {
+  > .menu-link {
+    background-color: rgba($primary, 0.16);
+    color: $primary;
+
+    .menu-icon {
+      color: $primary;
+    }
+  }
+
+  // Active indicator on right side
+  &::after {
+    @include menu-active-indicator;
+  }
+}
+
+// Menu Header/Section Title
+.menu-header {
+  padding: $spacer-4 $card-padding $spacer-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: $text-muted;
+}
+
+// Submenu
+.menu-sub {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  .menu-item {
+    margin: 0;
+  }
+
+  .menu-link {
+    padding-left: 3.5rem;
+    position: relative;
+
+    // Bullet point
+    &::before {
+      content: '';
+      position: absolute;
+      left: 1.5rem;
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: $border-radius-circle;
+      background-color: $text-muted;
+      @include transition;
+    }
+  }
+
+  .menu-item.active > .menu-link::before {
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: $primary;
+  }
+}
+
+// Toggle arrow for expandable menus
+.menu-toggle {
+  &::after {
+    content: '\F285'; // Bootstrap Icons chevron-right
+    font-family: 'bootstrap-icons';
+    margin-left: auto;
+    font-size: 0.75rem;
+    transition: transform $transition-speed $ease-out-smooth;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  &.open::after {
+    transform: rotate(90deg);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Main Content Area
+// -----------------------------------------------------------------------------
+
+.layout-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: clip; // Use clip to allow dropdowns to escape
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: margin-left $transition-speed-slow $ease-out-smooth;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  @include media-breakpoint-up(lg) {
+    margin-left: $sidebar-width;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Navbar
+// -----------------------------------------------------------------------------
+
+.layout-navbar {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-navbar;
+  background-color: $navbar-bg;
+  min-height: $navbar-height;
+  @include flex-between;
+  padding: 0 $content-padding;
+
+  @include media-breakpoint-up(xl) {
+    // Detached navbar style
+    margin: $spacer-3 $content-padding 0;
+    border-radius: $border-radius-lg;
+    box-shadow: $navbar-shadow;
+    max-width: calc(100% - #{$content-padding * 2});
+  }
+
+  @include media-breakpoint-down(xl) {
+    box-shadow: $navbar-shadow;
+  }
+}
+
+.navbar-nav {
+  flex-direction: row;
+  align-items: center;
+  gap: $spacer-2;
+}
+
+// Fix for Angular component host elements - ensure dropdowns can escape
+app-navbar {
+  display: block;
+  overflow: visible;
+}
+
+app-theme-toggle,
+app-fullscreen-toggle {
+  display: inline-block;
+  overflow: visible;
+}
+
+.navbar-toggler {
+  border: 0;
+  padding: $spacer-2;
+  color: $body-color;
+  transition:
+    color $transition-speed-fast $transition-function-out,
+    transform $transition-speed-instant $transition-function-out;
+  @include focus-ring;
+
+  @include reduced-motion {
+    transition: color $transition-speed-fast;
+  }
+
+  &:hover {
+    color: $heading-color;
+  }
+
+  &:focus {
+    box-shadow: none;
+  }
+
+  &:active {
+    transform: scale(0.95);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+}
+
+.navbar-search {
+  position: relative;
+
+  .search-input {
+    padding-left: 2.5rem;
+    min-width: 200px;
+    border-color: transparent;
+    background-color: $gray-50;
+    transition:
+      border-color $transition-speed-fast $transition-function-out,
+      background-color $transition-speed-fast $transition-function-out,
+      min-width $transition-speed $ease-out-smooth;
+
+    @include reduced-motion {
+      transition:
+        border-color $transition-speed-fast,
+        background-color $transition-speed-fast;
+    }
+
+    &:focus {
+      border-color: $primary;
+      background-color: $white;
+      min-width: 250px;
+
+      @include reduced-motion {
+        min-width: 200px;
+      }
+    }
+
+    @include media-breakpoint-down(md) {
+      min-width: 150px;
+
+      &:focus {
+        min-width: 180px;
+
+        @include reduced-motion {
+          min-width: 150px;
+        }
+      }
+    }
+  }
+
+  .search-icon {
+    position: absolute;
+    left: $spacer-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $text-muted;
+    transition: color $transition-speed-fast $transition-function-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  .search-input:focus ~ .search-icon {
+    color: $primary;
+  }
+}
+
+// User dropdown in navbar
+.navbar-user {
+  .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: $spacer-2;
+    padding: $spacer-1;
+    border-radius: $border-radius;
+    transition:
+      background-color $transition-speed-fast $transition-function-out,
+      transform $transition-speed-instant $transition-function-out;
+    @include focus-ring;
+
+    @include reduced-motion {
+      transition: background-color $transition-speed-fast;
+    }
+
+    &:hover {
+      background-color: rgba($primary, 0.08);
+      transform: translateY(-1px);
+
+      @include reduced-motion {
+        transform: none;
+      }
+    }
+
+    &::after {
+      display: none; // Remove default caret
+    }
+  }
+
+  .user-name {
+    font-weight: $font-weight-medium;
+    color: $heading-color;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+
+  .user-role {
+    font-size: $font-size-sm;
+    color: $text-muted;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Content Wrapper
+// -----------------------------------------------------------------------------
+
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip; // Use clip to allow dropdowns to escape
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.container-xxl {
+  max-width: $container-xxl;
+  margin: 0 auto;
+  padding: 0 $content-padding;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+
+  @include media-breakpoint-down(md) {
+    padding: 0 $spacer-3;
+  }
+
+  @include media-breakpoint-down(sm) {
+    padding: 0 $spacer-2;
+  }
+}
+
+.container-p-y {
+  padding-top: $content-padding;
+  padding-bottom: $content-padding;
+
+  @include media-breakpoint-down(md) {
+    padding-top: $spacer-3;
+    padding-bottom: $spacer-3;
+  }
+
+  @include media-breakpoint-down(sm) {
+    padding-top: $spacer-2;
+    padding-bottom: $spacer-2;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Page Header
+// -----------------------------------------------------------------------------
+
+.page-header {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $spacer-3;
+  margin-bottom: $spacer-4;
+
+  .page-title {
+    margin: 0;
+    font-size: $h4-font-size;
+    font-weight: $font-weight-semibold;
+    color: $heading-color;
+
+    @include media-breakpoint-down(md) {
+      font-size: $h5-font-size;
+    }
+  }
+
+  .page-subtitle {
+    color: $text-muted;
+    font-size: $font-size-base;
+    margin-top: $spacer-1;
+
+    @include media-breakpoint-down(md) {
+      font-size: $font-size-sm;
+    }
+  }
+
+  .page-actions {
+    display: flex;
+    gap: $spacer-2;
+    flex-wrap: wrap;
+
+    @include media-breakpoint-down(md) {
+      width: 100%;
+
+      .btn {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    gap: $spacer-2;
+    margin-bottom: $spacer-3;
+  }
+}
+
+// Breadcrumb
+.breadcrumb {
+  margin-bottom: $spacer-3;
+  padding: 0;
+  background: transparent;
+
+  .breadcrumb-item {
+    font-size: $font-size-sm;
+
+    + .breadcrumb-item::before {
+      content: '/';
+      color: $text-muted;
+    }
+
+    a {
+      color: $body-color;
+      text-decoration: none;
+      transition: color $transition-speed-fast $transition-function-out;
+
+      @include reduced-motion {
+        transition: none;
+      }
+
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    &.active {
+      color: $heading-color;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Footer
+// -----------------------------------------------------------------------------
+
+.content-footer {
+  padding: $spacer-4 $content-padding;
+  background-color: transparent;
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $spacer-3;
+  font-size: $font-size-sm;
+  color: $text-muted;
+
+  a {
+    color: $body-color;
+    text-decoration: none;
+    transition: color $transition-speed-fast $transition-function-out;
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  .footer-links {
+    display: flex;
+    gap: $spacer-4;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Collapsed Sidebar State (Desktop)
+// -----------------------------------------------------------------------------
+
+.layout-menu-collapsed {
+  .layout-menu {
+    width: $sidebar-collapsed-width;
+
+    .app-brand-text,
+    .menu-text,
+    .menu-header {
+      display: none;
+    }
+
+    .app-brand {
+      justify-content: center;
+      padding: $spacer-4 $spacer-2;
+    }
+
+    .menu-item {
+      margin: $spacer-1;
+    }
+
+    .menu-link {
+      justify-content: center;
+      padding: $spacer-3;
+    }
+
+    .menu-toggle::after {
+      display: none;
+    }
+
+    .menu-sub {
+      display: none;
+    }
+  }
+
+  .layout-page {
+    @include media-breakpoint-up(lg) {
+      margin-left: $sidebar-collapsed-width;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Utilities
+// -----------------------------------------------------------------------------
+
+.content-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $zindex-sidebar-overlay;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba($dark, 0.5);
+}

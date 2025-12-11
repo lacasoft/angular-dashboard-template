@@ -1,0 +1,156 @@
+{
+  "APP": {
+    "NAME": "Angular Starter",
+    "TAGLINE": "Professional template for Angular projects",
+    "VERSION": "v{{version}}",
+    "RIGHTS": "All rights reserved"
+  },
+  "COMMON": {
+    "LOADING": "Loading...",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "DELETE": "Delete",
+    "EDIT": "Edit",
+    "CREATE": "Create",
+    "SEARCH": "Search",
+    "FILTER": "Filter",
+    "ACTIONS": "Actions",
+    "YES": "Yes",
+    "NO": "No",
+    "CONFIRM": "Confirm",
+    "CLOSE": "Close",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "PREVIOUS": "Previous",
+    "SUBMIT": "Submit",
+    "RESET": "Reset",
+    "VIEW": "View",
+    "DOWNLOAD": "Download",
+    "UPLOAD": "Upload",
+    "REFRESH": "Refresh",
+    "NO_DATA": "No data available",
+    "NO_RESULTS": "No results found",
+    "SELECT": "Select",
+    "SELECT_ALL": "Select all",
+    "CLEAR": "Clear",
+    "APPLY": "Apply",
+    "REQUIRED": "Required",
+    "OPTIONAL": "Optional",
+    "VS_LAST_MONTH": "vs last month"
+  },
+  "NAV": {
+    "DASHBOARD": "Dashboard",
+    "HOME": "Home",
+    "PROFILE": "Profile",
+    "SETTINGS": "Settings",
+    "LOGOUT": "Logout"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "Sign In",
+      "SUBTITLE": "Enter your credentials to continue",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "name@example.com",
+      "PASSWORD": "Password",
+      "PASSWORD_PLACEHOLDER": "Enter your password",
+      "REMEMBER_ME": "Remember me",
+      "FORGOT_PASSWORD": "Forgot password?",
+      "SUBMIT": "Sign In",
+      "NO_ACCOUNT": "Don't have an account?",
+      "REGISTER": "Sign Up"
+    },
+    "REGISTER": {
+      "TITLE": "Create Account",
+      "SUBTITLE": "Fill in the form to register",
+      "NAME": "Full Name",
+      "NAME_PLACEHOLDER": "Your name",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "name@example.com",
+      "PASSWORD": "Password",
+      "PASSWORD_PLACEHOLDER": "Create a password",
+      "CONFIRM_PASSWORD": "Confirm Password",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "Repeat your password",
+      "TERMS": "I agree to the terms and conditions",
+      "SUBMIT": "Create Account",
+      "HAS_ACCOUNT": "Already have an account?",
+      "LOGIN": "Sign In"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "Reset Password",
+      "SUBTITLE": "We'll send you a link to reset your password",
+      "EMAIL": "Email",
+      "EMAIL_PLACEHOLDER": "name@example.com",
+      "SUBMIT": "Send Link",
+      "BACK_TO_LOGIN": "Back to login"
+    },
+    "ERRORS": {
+      "INVALID_CREDENTIALS": "Invalid credentials",
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Email is not valid",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters",
+      "PASSWORDS_NOT_MATCH": "Passwords do not match"
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "WELCOME": "Welcome",
+    "WELCOME_MESSAGE": "Here's your summary for today",
+    "QUICK_ACTIONS": "Quick Actions",
+    "RECENT_ACTIVITY": "Recent Activity",
+    "STATISTICS": "Statistics",
+    "STATS": {
+      "TOTAL_USERS": "Total Users",
+      "REVENUE": "Revenue",
+      "ORDERS": "Orders",
+      "SESSIONS": "Sessions"
+    },
+    "ACTIVITIES": {
+      "NEW_USER": "New user registered: {{email}}",
+      "PAYMENT_RECEIVED": "Payment received: {{amount}}",
+      "NEW_ORDER": "New order #{{orderId}} created",
+      "BACKUP_COMPLETED": "Server backup completed"
+    },
+    "TIME": {
+      "MINUTES_AGO": "{{count}} minutes ago",
+      "HOURS_AGO": "{{count}} hours ago",
+      "JUST_NOW": "just now"
+    },
+    "ACTIONS": {
+      "ADD_USER": "Add New User",
+      "CREATE_REPORT": "Create Report",
+      "SEND_NOTIFICATION": "Send Notification",
+      "VIEW_ANALYTICS": "View Analytics"
+    }
+  },
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "THEME": {
+      "TITLE": "Theme",
+      "LIGHT": "Light",
+      "DARK": "Dark",
+      "SYSTEM": "System"
+    },
+    "LANGUAGE": {
+      "TITLE": "Language",
+      "SELECT": "Select a language"
+    }
+  },
+  "ERRORS": {
+    "GENERIC": "An error occurred",
+    "NOT_FOUND": "Page not found",
+    "UNAUTHORIZED": "Unauthorized",
+    "FORBIDDEN": "Access denied",
+    "SERVER_ERROR": "Server error",
+    "NETWORK_ERROR": "Connection error"
+  },
+  "VALIDATION": {
+    "REQUIRED": "This field is required",
+    "EMAIL": "Enter a valid email address",
+    "MIN_LENGTH": "Minimum {{min}} characters",
+    "MAX_LENGTH": "Maximum {{max}} characters",
+    "MIN": "Minimum value is {{min}}",
+    "MAX": "Maximum value is {{max}}",
+    "PATTERN": "Invalid format"
+  }
+}

@@ -1,0 +1,340 @@
+// =============================================================================
+// Angular Starter Template - Design System Variables
+// =============================================================================
+// Based on Sneat Design System
+// Import: @use 'variables' as *;
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Color Palette
+// -----------------------------------------------------------------------------
+
+// Primary Brand Colors (Blue)
+$primary: #2563eb;
+$primary-hover: #1d4ed8;
+$primary-light: #dbeafe;
+$primary-border: #93c5fd;
+
+$secondary: #8592a3;
+$secondary-hover: #717d8c;
+$secondary-light: #ebeef0;
+
+$success: #71dd37;
+$success-hover: #64c530;
+$success-light: #e8fadf;
+
+$info: #03c3ec;
+$info-hover: #03aed3;
+$info-light: #d7f5fc;
+
+$warning: #ffab00;
+$warning-hover: #e69a00;
+$warning-light: #fff2d6;
+
+$danger: #ff3e1d;
+$danger-hover: #e6381a;
+$danger-light: #ffe0db;
+
+// Neutral Colors
+$white: #fff;
+$light: #fcfdfd;
+$dark: #233446;
+$black: #000;
+
+// Gray Scale (RGBA-based for consistency with Sneat)
+$gray-25: rgba(67, 89, 113, 0.025);
+$gray-50: rgba(67, 89, 113, 0.05);
+$gray-100: rgba(67, 89, 113, 0.1);
+$gray-200: rgba(67, 89, 113, 0.2);
+$gray-300: rgba(67, 89, 113, 0.3);
+$gray-400: rgba(67, 89, 113, 0.4);
+$gray-500: rgba(67, 89, 113, 0.5);
+$gray-600: rgba(67, 89, 113, 0.6);
+$gray-700: rgba(67, 89, 113, 0.7);
+$gray-800: rgba(67, 89, 113, 0.8);
+$gray-900: rgba(67, 89, 113, 0.9);
+
+// Background Colors
+$body-bg: #f5f5f9;
+$card-bg: #fff;
+$menu-bg: #fff;
+
+// Text Colors
+$body-color: #697a8d;
+$heading-color: #566a7f;
+$text-muted: #a1acb8;
+$text-light: #b4bdc6;
+
+// Border Colors
+$border-color: #d9dee3;
+$border-light: #e9ecef;
+$card-border-color: #dbe1e8;
+
+// -----------------------------------------------------------------------------
+// CSS Custom Properties for Theming
+// -----------------------------------------------------------------------------
+// These will be overridden in dark mode via _theme-dark.scss
+
+// -----------------------------------------------------------------------------
+// Typography
+// -----------------------------------------------------------------------------
+
+// Font Families
+$font-family-sans-serif:
+  'Public Sans',
+  -apple-system,
+  BlinkMacSystemFont,
+  'Segoe UI',
+  'Oxygen',
+  'Ubuntu',
+  'Cantarell',
+  'Fira Sans',
+  'Droid Sans',
+  'Helvetica Neue',
+  sans-serif;
+$font-family-monospace:
+  'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+$font-family-base: $font-family-sans-serif;
+
+// Font Sizes
+$font-size-root: 16px;
+$font-size-base: 0.9375rem; // 15px
+$font-size-sm: 0.8125rem; // 13px
+$font-size-lg: 1rem; // 16px
+$font-size-xs: 0.75rem; // 12px
+
+// Heading Sizes
+$h1-font-size: 2.375rem; // 38px
+$h2-font-size: 2rem; // 32px
+$h3-font-size: 1.625rem; // 26px
+$h4-font-size: 1.375rem; // 22px
+$h5-font-size: 1.125rem; // 18px
+$h6-font-size: 0.9375rem; // 15px
+
+// Font Weights
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-black: 900;
+
+$headings-font-weight: $font-weight-medium;
+
+// Line Heights
+$line-height-base: 1.53;
+$headings-line-height: 1.1;
+
+// -----------------------------------------------------------------------------
+// Spacing
+// -----------------------------------------------------------------------------
+
+$spacer: 1rem;
+
+$spacer-0: 0;
+$spacer-1: 0.25rem; // 4px
+$spacer-2: 0.5rem; // 8px
+$spacer-3: 1rem; // 16px
+$spacer-4: 1.5rem; // 24px
+$spacer-5: 3rem; // 48px
+
+// Gutters
+$gutter-x: 1.625rem;
+$gutter-y: 0;
+
+// Content Padding
+$content-padding: 1.625rem;
+$card-padding: 1.5rem;
+
+// -----------------------------------------------------------------------------
+// Border Radius
+// -----------------------------------------------------------------------------
+
+$border-radius: 0.375rem; // 6px
+$border-radius-sm: 0.25rem; // 4px
+$border-radius-lg: 0.5rem; // 8px
+$border-radius-xl: 1rem; // 16px
+$border-radius-pill: 2em;
+$border-radius-circle: 50%;
+
+// -----------------------------------------------------------------------------
+// Shadows
+// -----------------------------------------------------------------------------
+
+$box-shadow-xs: 0 1px 3px 0 rgba(67, 89, 113, 0.08);
+$box-shadow-sm: 0 2px 6px 0 rgba(67, 89, 113, 0.12);
+$box-shadow: 0 0.25rem 1rem rgba(161, 172, 184, 0.45);
+$box-shadow-lg: 0 0.5rem 2rem rgba(67, 89, 113, 0.2);
+
+// Component-specific shadows
+$card-shadow: $box-shadow-sm;
+$dropdown-shadow: $box-shadow;
+$menu-shadow: 0 0.625rem 1.25rem rgba(161, 172, 184, 0.5);
+
+// Button shadows (colored)
+$btn-shadow-primary: 0 0.125rem 0.25rem 0 rgba(37, 99, 235, 0.4);
+$btn-shadow-secondary: 0 0.125rem 0.25rem 0 rgba(133, 146, 163, 0.4);
+$btn-shadow-success: 0 0.125rem 0.25rem 0 rgba(113, 221, 55, 0.4);
+$btn-shadow-info: 0 0.125rem 0.25rem 0 rgba(3, 195, 236, 0.4);
+$btn-shadow-warning: 0 0.125rem 0.25rem 0 rgba(255, 171, 0, 0.4);
+$btn-shadow-danger: 0 0.125rem 0.25rem 0 rgba(255, 62, 29, 0.4);
+
+// Focus shadows
+$input-focus-shadow: 0 0 0.25rem 0.05rem rgba(37, 99, 235, 0.25);
+$checkbox-focus-shadow: 0 2px 4px 0 rgba(37, 99, 235, 0.4);
+
+// -----------------------------------------------------------------------------
+// Transitions
+// -----------------------------------------------------------------------------
+
+$transition-speed: 0.2s;
+$transition-speed-fast: 0.15s;
+$transition-speed-slow: 0.3s;
+$transition-speed-instant: 0.1s;
+$transition-function: ease-in-out;
+$transition-function-out: ease-out;
+$transition-function-in: ease-in;
+$transition-function-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+$transition-base: all $transition-speed $transition-function;
+$transition-fade: opacity $transition-speed-fast linear;
+$transition-collapse: height $transition-speed-slow ease;
+$transition-transform: transform $transition-speed $transition-function-out;
+$transition-colors:
+  background-color $transition-speed-fast $transition-function-out,
+  color $transition-speed-fast $transition-function-out,
+  border-color $transition-speed-fast $transition-function-out;
+
+// -----------------------------------------------------------------------------
+// Animations
+// -----------------------------------------------------------------------------
+
+// Animation durations
+$animation-duration-fast: 200ms;
+$animation-duration-normal: 300ms;
+$animation-duration-slow: 500ms;
+
+// Animation timing functions
+$ease-out-smooth: cubic-bezier(0.33, 1, 0.68, 1);
+$ease-in-smooth: cubic-bezier(0.32, 0, 0.67, 0);
+$ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+// Hover effects
+$hover-lift-distance: -2px;
+$hover-scale: 1.02;
+$hover-icon-scale: 1.1;
+
+// Glow/Shimmer effects
+$glow-opacity: 0.15;
+$shimmer-duration: 2s;
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+
+// Sidebar
+$sidebar-width: 16.25rem; // 260px
+$sidebar-collapsed-width: 4.375rem; // 70px
+$sidebar-bg: $menu-bg;
+$sidebar-shadow: $card-shadow;
+
+// Navbar
+$navbar-height: 4rem; // 64px
+$navbar-bg: $white;
+$navbar-shadow: $card-shadow;
+
+// Container widths
+$container-sm: 540px;
+$container-md: 720px;
+$container-lg: 960px;
+$container-xl: 1140px;
+$container-xxl: 1320px;
+
+// Breakpoints
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;
+
+// -----------------------------------------------------------------------------
+// Components
+// -----------------------------------------------------------------------------
+
+// Buttons
+$btn-padding-y: 0.4375rem;
+$btn-padding-x: 1.25rem;
+$btn-padding-y-sm: 0.25rem;
+$btn-padding-x-sm: 0.6875rem;
+$btn-padding-y-lg: 0.75rem;
+$btn-padding-x-lg: 1.5rem;
+$btn-font-size: $font-size-base;
+$btn-font-size-sm: $font-size-xs;
+$btn-font-size-lg: $font-size-lg;
+$btn-border-radius: $border-radius;
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-lg;
+
+// Form Controls
+$input-padding-y: 0.4375rem;
+$input-padding-x: 0.875rem;
+$input-font-size: $font-size-base;
+$input-line-height: $line-height-base;
+$input-bg: $white;
+$input-border-color: $border-color;
+$input-border-radius: $border-radius;
+$input-focus-border-color: $primary;
+
+// Cards
+$card-border-radius: $border-radius-lg;
+$card-border-width: 0;
+$card-border-color: $border-color;
+
+// Badges
+$badge-padding-y: 0.35em;
+$badge-padding-x: 0.65em;
+$badge-font-size: $font-size-sm;
+$badge-font-weight: $font-weight-medium;
+$badge-border-radius: $border-radius-sm;
+
+// Dropdowns
+$dropdown-border-radius: $border-radius;
+$dropdown-border-width: 0;
+$dropdown-padding-y: 0.5rem;
+$dropdown-item-padding-y: 0.375rem;
+$dropdown-item-padding-x: 1.25rem;
+
+// Tables
+$table-striped-bg: #f9fafb;
+$table-hover-bg: rgba(67, 89, 113, 0.06);
+$table-th-font-weight: $font-weight-semibold;
+$table-th-color: $heading-color;
+
+// Alerts
+$alert-border-radius: $border-radius;
+$alert-padding-y: 0.75rem;
+$alert-padding-x: 1rem;
+
+// Menu Items
+$menu-item-padding-y: 0.625rem;
+$menu-item-padding-x: 1.5rem;
+$menu-item-border-radius: $border-radius;
+$menu-active-indicator-width: 0.25rem;
+$menu-active-indicator-height: 2.5rem;
+
+// -----------------------------------------------------------------------------
+// Z-Index
+// -----------------------------------------------------------------------------
+
+$zindex-dropdown: 1000;
+$zindex-sticky: 1020;
+$zindex-fixed: 1030;
+$zindex-sidebar-overlay: 1039;
+$zindex-sidebar: 1040;
+$zindex-navbar: 1050;
+$zindex-modal-backdrop: 1055;
+$zindex-modal: 1060;
+$zindex-popover: 1070;
+$zindex-tooltip: 1080;
+$zindex-toast: 1090;

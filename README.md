@@ -1,59 +1,184 @@
-# AngularStarterTemplate
+# Angular Starter Template
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Professional Angular 20+ starter template with modern features for rapid development.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Angular 20+** with standalone components and signals
+- **Dark/Light Theme** with system preference detection
+- **Multi-language (i18n)** - Spanish (es) and English (en)
+- **Mobile-First** responsive design
+- **Bootstrap 5.3** + Bootstrap Icons
+- **Lazy Loading** routes for optimal performance
+- **Clean Architecture** following best practices
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── core/                    # Core services
+│   │   └── services/
+│   │       ├── theme.service.ts      # Theme management
+│   │       ├── translation.service.ts # i18n management
+│   │       └── storage.service.ts     # LocalStorage wrapper
+│   ├── shared/                  # Shared components
+│   │   └── components/
+│   │       ├── layout/          # Layout components
+│   │       │   ├── main-layout/
+│   │       │   ├── sidebar/
+│   │       │   ├── navbar/
+│   │       │   └── footer/
+│   │       └── ui/              # UI components
+│   │           ├── theme-toggle/
+│   │           ├── language-selector/
+│   │           └── loading-spinner/
+│   ├── features/                # Feature modules
+│   │   ├── auth/                # Authentication
+│   │   │   └── components/
+│   │   │       └── login/
+│   │   └── dashboard/           # Dashboard
+│   │       └── components/
+│   │           └── home/
+│   ├── app.config.ts            # App configuration
+│   ├── app.routes.ts            # Main routes
+│   └── app.ts                   # Root component
+├── assets/
+│   └── i18n/                    # Translation files
+│       ├── es.json
+│       └── en.json
+├── styles.scss                  # Global styles
+└── index.html
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+
+- npm 8+
+- Angular CLI 20+
+
+### Installation
 
 ```bash
+# Clone or copy the template
+cd angular-starter-template
+
+# Install dependencies
+npm install
+
+# Start development server
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open http://localhost:4200
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Build for Production
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Customization
 
-## Running unit tests
+### Change Primary Color
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Edit the CSS custom properties in `src/styles.scss`:
 
-```bash
-ng test
+```scss
+:root {
+  --primary: #2563eb;           // Your primary color
+  --primary-hover: #1d4ed8;     // Hover state
+  --primary-light: #dbeafe;     // Light variant
+  --primary-rgb: 37, 99, 235;   // RGB values for opacity
+}
 ```
 
-## Running end-to-end tests
+### Add a New Language
 
-For end-to-end (e2e) testing, run:
+1. Create translation file: `src/assets/i18n/[lang].json`
+2. Add language to `TranslationService`:
 
-```bash
-ng e2e
+```typescript
+readonly availableLanguages: Language[] = [
+  { code: 'es', name: 'Español', flag: '🇲🇽' },
+  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'fr', name: 'Français', flag: '🇫🇷' }, // New
+];
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Add Menu Items
 
-## Additional Resources
+Edit `MainLayoutComponent`:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```typescript
+menuSections: MenuSection[] = [
+  {
+    items: [
+      { label: 'NAV.DASHBOARD', icon: 'bi-grid', route: '/dashboard' },
+      { label: 'NAV.USERS', icon: 'bi-people', route: '/dashboard/users' }, // New
+    ],
+  },
+];
+```
+
+## Theme Service
+
+```typescript
+// Inject service
+private themeService = inject(ThemeService);
+
+// Get current theme
+themeService.theme()        // 'light' | 'dark' | 'system'
+themeService.effectiveTheme() // 'light' | 'dark'
+themeService.isDark()       // boolean
+
+// Set theme
+themeService.setTheme('dark');
+themeService.toggleTheme();   // Toggle between light/dark
+themeService.cycleTheme();    // Cycle: light -> dark -> system
+```
+
+## Translation Service
+
+```typescript
+// Inject service
+private translation = inject(TranslationService);
+
+// Get current language
+translation.currentLang()   // 'es' | 'en'
+translation.getCurrentLanguage() // { code, name, flag }
+
+// Change language
+translation.setLanguage('en');
+
+// Translate in code
+translation.instant('AUTH.LOGIN.TITLE')
+translation.instant('VALIDATION.MIN_LENGTH', { min: 8 })
+```
+
+## Routes
+
+```typescript
+// Main routes (app.routes.ts)
+{
+  path: 'auth',
+  loadChildren: () => import('./features/auth/auth.routes')
+}
+{
+  path: 'dashboard',
+  loadChildren: () => import('./features/dashboard/dashboard.routes')
+}
+```
+
+## License
+
+MIT License - Free for personal and commercial use.
+
+## Credits
+
+- [Angular](https://angular.dev)
+- [Bootstrap](https://getbootstrap.com)
+- [Bootstrap Icons](https://icons.getbootstrap.com)
+- [ngx-translate](https://github.com/ngx-translate/core)

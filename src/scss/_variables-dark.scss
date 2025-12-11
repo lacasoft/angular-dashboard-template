@@ -1,0 +1,144 @@
+// =============================================================================
+// Angular Starter Template - Dark Mode Variables
+// =============================================================================
+// Based on Sneat Design System
+// Import: @use 'variables-dark' as *;
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Dark Mode Base Colors
+// -----------------------------------------------------------------------------
+
+// Body
+$dark-body-bg: #2b2c40;
+$dark-body-color: #b2afc7;
+
+// Card & Surface Colors
+$dark-card-bg: #2f3349;
+$dark-card-border: rgba(255, 255, 255, 0.05);
+$dark-elevated-bg: #373452;
+$dark-surface-bg: #3a3755;
+
+// Text Colors
+$dark-heading-color: #cfcbe1;
+$dark-text-muted: #8b87a0;
+$dark-text-light: #a3a0b5;
+
+// Border Colors
+$dark-border-color: #484360;
+$dark-border-light: rgba(255, 255, 255, 0.08);
+
+// -----------------------------------------------------------------------------
+// Dark Mode Brand Colors (Enhanced for visibility)
+// -----------------------------------------------------------------------------
+
+$dark-primary: #3b82f6;
+$dark-primary-rgb: 59, 130, 246;
+$dark-primary-hover: #60a5fa;
+$dark-primary-light: rgba(59, 130, 246, 0.16);
+
+$dark-secondary: #8b87a0;
+$dark-secondary-hover: #a3a0b5;
+$dark-secondary-light: rgba(139, 135, 160, 0.16);
+
+$dark-success: #7ee344;
+$dark-success-rgb: 126, 227, 68;
+$dark-success-hover: #96e964;
+$dark-success-light: rgba(126, 227, 68, 0.16);
+
+$dark-danger: #ff5b5b;
+$dark-danger-rgb: 255, 91, 91;
+$dark-danger-hover: #ff7a7a;
+$dark-danger-light: rgba(255, 91, 91, 0.16);
+
+$dark-warning: #ffb826;
+$dark-warning-rgb: 255, 184, 38;
+$dark-warning-hover: #ffc94d;
+$dark-warning-light: rgba(255, 184, 38, 0.16);
+
+$dark-info: #16ccf2;
+$dark-info-rgb: 22, 204, 242;
+$dark-info-hover: #42d6f5;
+$dark-info-light: rgba(22, 204, 242, 0.16);
+
+// -----------------------------------------------------------------------------
+// Dark Mode Component Colors
+// -----------------------------------------------------------------------------
+
+// Sidebar
+$dark-sidebar-bg: #2f3349;
+$dark-sidebar-color: #b2afc7;
+$dark-sidebar-border: #484360;
+$dark-menu-item-hover-bg: rgba(59, 130, 246, 0.08);
+$dark-menu-item-active-bg: $dark-primary;
+
+// Navbar
+$dark-navbar-bg: #2f3349;
+$dark-navbar-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+
+// Forms
+$dark-input-bg: #2f3349;
+$dark-input-border: #484360;
+$dark-input-color: #cfcbe1;
+$dark-input-placeholder: #6f6b8a;
+$dark-input-focus-border: $dark-primary;
+$dark-input-focus-shadow: 0 0 0.25rem rgba(59, 130, 246, 0.25);
+$dark-input-disabled-bg: #3a3755;
+
+// Buttons
+$dark-btn-light-bg: #373452;
+$dark-btn-light-color: #cfcbe1;
+$dark-btn-light-border: #484360;
+
+// Dropdown
+$dark-dropdown-bg: #2f3349;
+$dark-dropdown-border: #484360;
+$dark-dropdown-link-hover-bg: rgba(59, 130, 246, 0.08);
+$dark-dropdown-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+
+// Tables
+$dark-table-bg: transparent;
+$dark-table-striped-bg: rgba(255, 255, 255, 0.02);
+$dark-table-hover-bg: rgba(59, 130, 246, 0.08);
+$dark-table-border-color: #484360;
+$dark-table-th-color: #8b87a0;
+
+// Modals
+$dark-modal-bg: #2f3349;
+$dark-modal-header-border: #484360;
+$dark-modal-footer-border: #484360;
+$dark-modal-backdrop: rgba(43, 44, 64, 0.8);
+
+// Badges - Label Style
+$dark-badge-primary-bg: rgba(59, 130, 246, 0.16);
+$dark-badge-primary-color: #3b82f6;
+$dark-badge-secondary-bg: rgba(139, 135, 160, 0.16);
+$dark-badge-secondary-color: #8b87a0;
+$dark-badge-success-bg: rgba(126, 227, 68, 0.16);
+$dark-badge-success-color: #7ee344;
+$dark-badge-danger-bg: rgba(255, 91, 91, 0.16);
+$dark-badge-danger-color: #ff5b5b;
+$dark-badge-warning-bg: rgba(255, 184, 38, 0.16);
+$dark-badge-warning-color: #ffb826;
+$dark-badge-info-bg: rgba(22, 204, 242, 0.16);
+$dark-badge-info-color: #16ccf2;
+
+// Pagination
+$dark-pagination-bg: #2f3349;
+$dark-pagination-border: #484360;
+$dark-pagination-hover-bg: rgba(59, 130, 246, 0.08);
+$dark-pagination-active-bg: $dark-primary;
+$dark-pagination-disabled-bg: #3a3755;
+$dark-pagination-disabled-color: #6f6b8a;
+
+// Cards
+$dark-card-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+
+// Scrollbar
+$dark-scrollbar-track: #2b2c40;
+$dark-scrollbar-thumb: #484360;
+$dark-scrollbar-thumb-hover: #5a5775;
+
+// Code
+$dark-code-bg: #373452;
+$dark-code-color: #ff6b8a;

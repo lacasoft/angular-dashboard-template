@@ -1,0 +1,405 @@
+// =============================================================================
+// Authentication Pages Styles - Based on Sneat Design System
+// =============================================================================
+
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// -----------------------------------------------------------------------------
+// Authentication Wrapper
+// -----------------------------------------------------------------------------
+
+.authentication-wrapper {
+  display: flex;
+  flex-basis: 100%;
+  min-height: 100vh;
+  width: 100%;
+
+  &.authentication-basic {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.authentication-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+// -----------------------------------------------------------------------------
+// Auth Card
+// -----------------------------------------------------------------------------
+
+.auth-card {
+  @include card-base;
+  padding: 0;
+
+  .card-body {
+    padding: $spacer-4 * 1.5;
+
+    @include media-breakpoint-down(sm) {
+      padding: $spacer-4;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// App Brand (Logo)
+// -----------------------------------------------------------------------------
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacer-4;
+
+  .app-brand-link {
+    display: flex;
+    align-items: center;
+    gap: $spacer-3;
+    text-decoration: none;
+  }
+
+  .app-brand-logo {
+    width: 32px;
+    height: auto;
+
+    i {
+      font-size: 2.5rem;
+      color: $primary;
+    }
+  }
+
+  .app-brand-text {
+    font-size: 1.5rem;
+    font-weight: $font-weight-bold;
+    color: $heading-color;
+    letter-spacing: -0.5px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Auth Header
+// -----------------------------------------------------------------------------
+
+.auth-header {
+  text-align: center;
+  margin-bottom: $spacer-4;
+
+  h4 {
+    font-size: $h4-font-size;
+    font-weight: $font-weight-semibold;
+    color: $heading-color;
+    margin-bottom: $spacer-2;
+  }
+
+  p {
+    color: $text-muted;
+    margin-bottom: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Auth Form
+// -----------------------------------------------------------------------------
+
+.auth-form {
+  .form-label {
+    font-size: $font-size-sm;
+    color: $heading-color;
+    margin-bottom: $spacer-2;
+  }
+
+  .form-control {
+    padding: $input-padding-y $input-padding-x;
+    font-size: $font-size-base;
+    color: $heading-color;
+    background-color: $white;
+    border-color: $border-color;
+    border-radius: $input-border-radius;
+    @include transition((border-color, box-shadow));
+
+    &:focus {
+      color: $heading-color;
+      background-color: $white;
+      border-color: $primary;
+      box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+      outline: 0;
+    }
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  .mb-3 {
+    margin-bottom: $spacer-4 !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Password Toggle
+// -----------------------------------------------------------------------------
+
+.form-password-toggle {
+  .input-group {
+    .form-control {
+      border-right: 0;
+
+      &:focus {
+        border-color: $primary;
+
+        + .input-group-text {
+          border-color: $primary;
+        }
+      }
+    }
+
+    .input-group-text {
+      background-color: transparent;
+      border-left: 0;
+      cursor: pointer;
+      @include transition(border-color);
+
+      &:hover {
+        color: $primary;
+      }
+
+      i {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Label with forgot password link
+  .d-flex.justify-content-between {
+    margin-bottom: $spacer-2;
+
+    .form-label {
+      margin-bottom: 0;
+    }
+
+    a {
+      font-size: $font-size-sm;
+      color: $primary;
+      text-decoration: none;
+      @include transition;
+
+      &:hover {
+        color: $primary-hover;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Input Group Merge (seamless input + button)
+.input-group-merge {
+  .form-control {
+    &:not(:last-child) {
+      border-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    &:not(:first-child) {
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  .input-group-text {
+    background-color: $white;
+    border-color: $border-color;
+    @include transition(border-color);
+
+    &:first-child {
+      border-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    &:last-child {
+      border-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+  }
+
+  // Focus state sync
+  .form-control:focus ~ .input-group-text,
+  .form-control:focus + .input-group-text {
+    border-color: $primary;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Remember Me / Terms Checkbox
+// -----------------------------------------------------------------------------
+
+.auth-form {
+  .form-check {
+    margin-bottom: $spacer-3;
+
+    .form-check-input {
+      width: 1rem;
+      height: 1rem;
+      margin-top: 0.2rem;
+      border-color: $border-color;
+
+      &:checked {
+        background-color: $primary;
+        border-color: $primary;
+      }
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
+      }
+    }
+
+    .form-check-label {
+      font-size: $font-size-base;
+      color: $body-color;
+
+      a {
+        color: $primary;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Submit Button
+// -----------------------------------------------------------------------------
+
+.auth-form {
+  .btn-primary {
+    width: 100%;
+    padding: $btn-padding-y * 1.5 $btn-padding-x;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    border-radius: $btn-border-radius;
+    @include btn-variant($primary, $primary-hover, $btn-shadow-primary);
+
+    .spinner-border {
+      width: 1rem;
+      height: 1rem;
+      border-width: 2px;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Auth Footer Links
+// -----------------------------------------------------------------------------
+
+.auth-footer {
+  text-align: center;
+  margin-top: $spacer-4;
+
+  p {
+    color: $body-color;
+    margin-bottom: 0;
+
+    a {
+      color: $primary;
+      text-decoration: none;
+      font-weight: $font-weight-medium;
+      @include transition;
+
+      &:hover {
+        color: $primary-hover;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Back to login link
+.back-to-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacer-1;
+  color: $primary;
+  text-decoration: none;
+  font-size: $font-size-base;
+  @include transition;
+
+  i {
+    font-size: 1.25rem;
+  }
+
+  &:hover {
+    color: $primary-hover;
+    text-decoration: underline;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Alert Messages
+// -----------------------------------------------------------------------------
+
+.auth-form {
+  .alert {
+    border-radius: $border-radius;
+    padding: $spacer-3;
+    margin-bottom: $spacer-4;
+    font-size: $font-size-base;
+
+    i {
+      font-size: 1.125rem;
+    }
+  }
+
+  .alert-success {
+    @include alert-variant(
+      $success-light,
+      rgba($success, 0.2),
+      color.adjust($success, $lightness: -10%)
+    );
+  }
+
+  .alert-danger {
+    @include alert-variant($danger-light, rgba($danger, 0.2), $danger);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive
+// -----------------------------------------------------------------------------
+
+@include media-breakpoint-down(sm) {
+  .authentication-wrapper.authentication-basic {
+    padding: $spacer-3;
+  }
+
+  .authentication-inner {
+    max-width: 100%;
+  }
+
+  .auth-card .card-body {
+    padding: $spacer-3;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Page Background
+// -----------------------------------------------------------------------------
+
+.auth-page {
+  min-height: 100vh;
+  background-color: $body-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacer-4 0;
+}

@@ -1,0 +1,156 @@
+{
+  "APP": {
+    "NAME": "Angular Starter",
+    "TAGLINE": "Template profesional para proyectos Angular",
+    "VERSION": "v{{version}}",
+    "RIGHTS": "Todos los derechos reservados"
+  },
+  "COMMON": {
+    "LOADING": "Cargando...",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "DELETE": "Eliminar",
+    "EDIT": "Editar",
+    "CREATE": "Crear",
+    "SEARCH": "Buscar",
+    "FILTER": "Filtrar",
+    "ACTIONS": "Acciones",
+    "YES": "Sí",
+    "NO": "No",
+    "CONFIRM": "Confirmar",
+    "CLOSE": "Cerrar",
+    "BACK": "Volver",
+    "NEXT": "Siguiente",
+    "PREVIOUS": "Anterior",
+    "SUBMIT": "Enviar",
+    "RESET": "Restablecer",
+    "VIEW": "Ver",
+    "DOWNLOAD": "Descargar",
+    "UPLOAD": "Subir",
+    "REFRESH": "Actualizar",
+    "NO_DATA": "Sin datos disponibles",
+    "NO_RESULTS": "No se encontraron resultados",
+    "SELECT": "Seleccionar",
+    "SELECT_ALL": "Seleccionar todo",
+    "CLEAR": "Limpiar",
+    "APPLY": "Aplicar",
+    "REQUIRED": "Requerido",
+    "OPTIONAL": "Opcional",
+    "VS_LAST_MONTH": "vs mes anterior"
+  },
+  "NAV": {
+    "DASHBOARD": "Panel",
+    "HOME": "Inicio",
+    "PROFILE": "Perfil",
+    "SETTINGS": "Configuración",
+    "LOGOUT": "Cerrar sesión"
+  },
+  "AUTH": {
+    "LOGIN": {
+      "TITLE": "Iniciar sesión",
+      "SUBTITLE": "Ingresa tus credenciales para continuar",
+      "EMAIL": "Correo electrónico",
+      "EMAIL_PLACEHOLDER": "nombre@ejemplo.com",
+      "PASSWORD": "Contraseña",
+      "PASSWORD_PLACEHOLDER": "Ingresa tu contraseña",
+      "REMEMBER_ME": "Recordarme",
+      "FORGOT_PASSWORD": "¿Olvidaste tu contraseña?",
+      "SUBMIT": "Iniciar sesión",
+      "NO_ACCOUNT": "¿No tienes una cuenta?",
+      "REGISTER": "Regístrate"
+    },
+    "REGISTER": {
+      "TITLE": "Crear cuenta",
+      "SUBTITLE": "Completa el formulario para registrarte",
+      "NAME": "Nombre completo",
+      "NAME_PLACEHOLDER": "Tu nombre",
+      "EMAIL": "Correo electrónico",
+      "EMAIL_PLACEHOLDER": "nombre@ejemplo.com",
+      "PASSWORD": "Contraseña",
+      "PASSWORD_PLACEHOLDER": "Crea una contraseña",
+      "CONFIRM_PASSWORD": "Confirmar contraseña",
+      "CONFIRM_PASSWORD_PLACEHOLDER": "Repite tu contraseña",
+      "TERMS": "Acepto los términos y condiciones",
+      "SUBMIT": "Crear cuenta",
+      "HAS_ACCOUNT": "¿Ya tienes una cuenta?",
+      "LOGIN": "Inicia sesión"
+    },
+    "FORGOT_PASSWORD": {
+      "TITLE": "Recuperar contraseña",
+      "SUBTITLE": "Te enviaremos un enlace para restablecer tu contraseña",
+      "EMAIL": "Correo electrónico",
+      "EMAIL_PLACEHOLDER": "nombre@ejemplo.com",
+      "SUBMIT": "Enviar enlace",
+      "BACK_TO_LOGIN": "Volver a iniciar sesión"
+    },
+    "ERRORS": {
+      "INVALID_CREDENTIALS": "Credenciales inválidas",
+      "EMAIL_REQUIRED": "El correo electrónico es requerido",
+      "EMAIL_INVALID": "El correo electrónico no es válido",
+      "PASSWORD_REQUIRED": "La contraseña es requerida",
+      "PASSWORD_MIN_LENGTH": "La contraseña debe tener al menos 8 caracteres",
+      "PASSWORDS_NOT_MATCH": "Las contraseñas no coinciden"
+    }
+  },
+  "DASHBOARD": {
+    "TITLE": "Panel de Control",
+    "WELCOME": "Bienvenido",
+    "WELCOME_MESSAGE": "Aquí está tu resumen del día",
+    "QUICK_ACTIONS": "Acciones rápidas",
+    "RECENT_ACTIVITY": "Actividad reciente",
+    "STATISTICS": "Estadísticas",
+    "STATS": {
+      "TOTAL_USERS": "Usuarios totales",
+      "REVENUE": "Ingresos",
+      "ORDERS": "Pedidos",
+      "SESSIONS": "Sesiones"
+    },
+    "ACTIVITIES": {
+      "NEW_USER": "Nuevo usuario registrado: {{email}}",
+      "PAYMENT_RECEIVED": "Pago recibido: {{amount}}",
+      "NEW_ORDER": "Nuevo pedido #{{orderId}} creado",
+      "BACKUP_COMPLETED": "Respaldo del servidor completado"
+    },
+    "TIME": {
+      "MINUTES_AGO": "hace {{count}} minutos",
+      "HOURS_AGO": "hace {{count}} horas",
+      "JUST_NOW": "ahora mismo"
+    },
+    "ACTIONS": {
+      "ADD_USER": "Agregar usuario",
+      "CREATE_REPORT": "Crear reporte",
+      "SEND_NOTIFICATION": "Enviar notificación",
+      "VIEW_ANALYTICS": "Ver analíticas"
+    }
+  },
+  "SETTINGS": {
+    "TITLE": "Configuración",
+    "THEME": {
+      "TITLE": "Tema",
+      "LIGHT": "Claro",
+      "DARK": "Oscuro",
+      "SYSTEM": "Sistema"
+    },
+    "LANGUAGE": {
+      "TITLE": "Idioma",
+      "SELECT": "Selecciona un idioma"
+    }
+  },
+  "ERRORS": {
+    "GENERIC": "Ha ocurrido un error",
+    "NOT_FOUND": "Página no encontrada",
+    "UNAUTHORIZED": "No autorizado",
+    "FORBIDDEN": "Acceso denegado",
+    "SERVER_ERROR": "Error del servidor",
+    "NETWORK_ERROR": "Error de conexión"
+  },
+  "VALIDATION": {
+    "REQUIRED": "Este campo es requerido",
+    "EMAIL": "Ingresa un correo electrónico válido",
+    "MIN_LENGTH": "Mínimo {{min}} caracteres",
+    "MAX_LENGTH": "Máximo {{max}} caracteres",
+    "MIN": "El valor mínimo es {{min}}",
+    "MAX": "El valor máximo es {{max}}",
+    "PATTERN": "Formato inválido"
+  }
+}

@@ -1,0 +1,705 @@
+// =============================================================================
+// Angular Starter Template - SCSS Mixins
+// =============================================================================
+// Based on Sneat Design System
+// Import: @use 'mixins' as *;
+// =============================================================================
+
+@use 'sass:color';
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// Responsive Breakpoints
+// -----------------------------------------------------------------------------
+
+@mixin media-breakpoint-up($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  } @else if $breakpoint == xxl {
+    @media (min-width: $breakpoint-xxl) {
+      @content;
+    }
+  }
+}
+
+@mixin media-breakpoint-down($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: ($breakpoint-sm - 0.02)) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: ($breakpoint-md - 0.02)) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: ($breakpoint-lg - 0.02)) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (max-width: ($breakpoint-xl - 0.02)) {
+      @content;
+    }
+  } @else if $breakpoint == xxl {
+    @media (max-width: ($breakpoint-xxl - 0.02)) {
+      @content;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Transitions
+// -----------------------------------------------------------------------------
+
+@mixin transition($properties: all, $duration: $transition-speed, $timing: $transition-function) {
+  transition: $properties $duration $timing;
+}
+
+@mixin transition-transform($duration: $transition-speed) {
+  transition: transform $duration $transition-function;
+}
+
+// -----------------------------------------------------------------------------
+// Shadows
+// -----------------------------------------------------------------------------
+
+@mixin box-shadow($shadow: $box-shadow-sm) {
+  box-shadow: $shadow;
+}
+
+@mixin card-shadow {
+  box-shadow: $card-shadow;
+}
+
+@mixin dropdown-shadow {
+  box-shadow: $dropdown-shadow;
+}
+
+// -----------------------------------------------------------------------------
+// Button Variants
+// -----------------------------------------------------------------------------
+
+@mixin btn-variant($color, $hover-color, $shadow) {
+  color: $white;
+  background-color: $color;
+  border-color: $color;
+  box-shadow: $shadow;
+
+  &:hover,
+  &:focus {
+    color: $white;
+    background-color: $hover-color;
+    border-color: $hover-color;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled,
+  &.disabled {
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+@mixin btn-outline-variant($color, $hover-color, $shadow) {
+  color: $color;
+  border-color: $color;
+  background: transparent;
+
+  &:hover,
+  &:focus {
+    color: $white;
+    background-color: $hover-color;
+    border-color: $hover-color;
+    box-shadow: $shadow;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin btn-label-variant($bg-color, $color) {
+  color: $color;
+  background-color: $bg-color;
+  border-color: transparent;
+
+  &:hover,
+  &:focus {
+    background-color: color.adjust($bg-color, $lightness: -5%);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Badge/Label Variants
+// -----------------------------------------------------------------------------
+
+@mixin bg-label-variant($bg-color, $color) {
+  color: $color !important;
+  background-color: $bg-color !important;
+}
+
+// -----------------------------------------------------------------------------
+// Alert Variants
+// -----------------------------------------------------------------------------
+
+@mixin alert-variant($bg-color, $border-color, $color) {
+  color: $color;
+  background-color: $bg-color;
+  border-color: $border-color;
+
+  .alert-link {
+    color: color.adjust($color, $lightness: -10%);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Form Focus States
+// -----------------------------------------------------------------------------
+
+@mixin form-control-focus {
+  border-color: $input-focus-border-color;
+  box-shadow: $input-focus-shadow;
+  outline: 0;
+}
+
+@mixin checkbox-focus {
+  box-shadow: $checkbox-focus-shadow;
+}
+
+// -----------------------------------------------------------------------------
+// Card Styles
+// -----------------------------------------------------------------------------
+
+@mixin card-base {
+  background-color: $card-bg;
+  border: $card-border-width solid $card-border-color;
+  border-radius: $card-border-radius;
+  box-shadow: $card-shadow;
+}
+
+// -----------------------------------------------------------------------------
+// Text Utilities
+// -----------------------------------------------------------------------------
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// Flexbox Utilities
+// -----------------------------------------------------------------------------
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+// -----------------------------------------------------------------------------
+// Scrollbar Styling
+// -----------------------------------------------------------------------------
+
+@mixin custom-scrollbar($width: 4px, $thumb-color: $gray-300, $track-color: transparent) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track-color;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb-color;
+    border-radius: $width * 0.5;
+
+    &:hover {
+      background: color.adjust($thumb-color, $lightness: -10%);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Menu Active Indicator
+// -----------------------------------------------------------------------------
+
+@mixin menu-active-indicator($color: $primary) {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: $menu-active-indicator-width;
+  height: $menu-active-indicator-height;
+  border-radius: $border-radius 0 0 $border-radius;
+  background-color: $color;
+}
+
+// -----------------------------------------------------------------------------
+// Hover Effects
+// -----------------------------------------------------------------------------
+
+@mixin hover-lift($distance: -2px) {
+  @include transition(transform);
+
+  &:hover {
+    transform: translateY($distance);
+  }
+}
+
+@mixin hover-scale($scale: 1.02) {
+  @include transition(transform);
+
+  &:hover {
+    transform: scale($scale);
+  }
+}
+
+@mixin hover-shadow($shadow: $box-shadow-lg) {
+  @include transition((box-shadow, transform));
+
+  &:hover {
+    box-shadow: $shadow;
+    transform: translateY(-4px);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Gradient Utilities
+// -----------------------------------------------------------------------------
+
+@mixin gradient-bg($start-color, $end-color, $direction: 135deg) {
+  background: linear-gradient($direction, $start-color 0%, $end-color 100%);
+}
+
+// Feedback gradients for success/error states
+@mixin feedback-success {
+  @include gradient-bg($success, color.adjust($success, $lightness: -8%));
+  box-shadow: 0 8px 32px rgba(113, 221, 55, 0.4);
+}
+
+@mixin feedback-error {
+  @include gradient-bg($danger, color.adjust($danger, $lightness: -8%));
+  box-shadow: 0 8px 32px rgba(255, 62, 29, 0.4);
+}
+
+// -----------------------------------------------------------------------------
+// Stat Card Icon
+// -----------------------------------------------------------------------------
+
+@mixin stat-icon($bg-color: rgba($primary, 0.12), $icon-color: $primary) {
+  width: 48px;
+  height: 48px;
+  border-radius: $border-radius-lg;
+  background: $bg-color;
+  color: $icon-color;
+  @include flex-center;
+  font-size: 24px;
+}
+
+// -----------------------------------------------------------------------------
+// Professional Animations & Micro-interactions
+// -----------------------------------------------------------------------------
+
+// Reduced Motion Support (Accessibility)
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin respect-motion-preference {
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Smooth Fade In
+@mixin fade-in($duration: $animation-duration-fast) {
+  animation: fadeIn $duration $transition-function-out;
+  @include respect-motion-preference;
+}
+
+// Smooth Scale In
+@mixin scale-in($duration: $animation-duration-fast) {
+  animation: scaleIn $duration $ease-out-smooth;
+  @include respect-motion-preference;
+}
+
+// Slide In from direction
+@mixin slide-in($direction: 'up', $duration: $animation-duration-normal) {
+  @if $direction == 'up' {
+    animation: slideInUp $duration $ease-out-smooth;
+  } @else if $direction == 'down' {
+    animation: slideInDown $duration $ease-out-smooth;
+  } @else if $direction == 'left' {
+    animation: slideInLeft $duration $ease-out-smooth;
+  } @else if $direction == 'right' {
+    animation: slideInRight $duration $ease-out-smooth;
+  }
+  @include respect-motion-preference;
+}
+
+// Smooth Card Hover Effect
+@mixin card-hover-effect {
+  transition:
+    transform $transition-speed-fast $ease-out-smooth,
+    box-shadow $transition-speed-fast $ease-out-smooth;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  &:hover {
+    transform: translateY($hover-lift-distance);
+    box-shadow: $box-shadow-lg;
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+}
+
+// Button Glow Effect (Subtle)
+@mixin button-glow($color: $primary) {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba($white, $glow-opacity), transparent);
+    transition: left 0.5s $transition-function-out;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+
+  @include reduced-motion {
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// Icon Pulse on Hover
+@mixin icon-hover-pulse {
+  transition: transform $transition-speed-fast $ease-out-smooth;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  &:hover {
+    transform: scale($hover-icon-scale);
+
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+}
+
+// Shimmer Effect (for loading states or highlights)
+@mixin shimmer-effect($color: $primary) {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, transparent, rgba($color, 0.1), transparent);
+    transform: translateX(-100%);
+    animation: shimmer $shimmer-duration infinite;
+  }
+
+  @include reduced-motion {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+// Focus Ring (Accessible)
+@mixin focus-ring($color: $primary, $offset: 2px) {
+  outline: 2px solid transparent;
+  outline-offset: $offset;
+  transition: outline-color $transition-speed-fast $transition-function-out;
+
+  &:focus-visible {
+    outline-color: rgba($color, 0.5);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline-color: transparent;
+  }
+}
+
+// Smooth Background Transition
+@mixin smooth-bg-transition {
+  transition: $transition-colors;
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+// Menu Item Hover Effect
+@mixin menu-item-hover {
+  position: relative;
+  transition:
+    background-color $transition-speed-fast $transition-function-out,
+    color $transition-speed-fast $transition-function-out,
+    transform $transition-speed-instant $transition-function-out;
+
+  @include reduced-motion {
+    transition:
+      background-color $transition-speed-fast,
+      color $transition-speed-fast;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 3px;
+    height: 70%;
+    background-color: $primary;
+    border-radius: 0 $border-radius-sm $border-radius-sm 0;
+    transition: transform $transition-speed-fast $ease-out-smooth;
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  &:hover::before,
+  &.active::before {
+    transform: translateY(-50%) scaleY(1);
+  }
+}
+
+// Staggered Animation (for lists)
+@mixin stagger-animation($count: 5, $delay: 50ms) {
+  @for $i from 1 through $count {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * $delay};
+    }
+  }
+
+  @include reduced-motion {
+    animation-delay: 0ms !important;
+  }
+}
+
+// Smooth Icon Rotation
+@mixin icon-rotate($degrees: 180deg) {
+  transition: transform $transition-speed $ease-out-smooth;
+
+  @include reduced-motion {
+    transition: none;
+  }
+
+  &.rotated {
+    transform: rotate($degrees);
+  }
+}
+
+// Glass Morphism Effect (Modern UI)
+@mixin glass-effect($bg-opacity: 0.7, $blur: 10px) {
+  background: rgba($white, $bg-opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// Ripple Effect on Click
+@mixin ripple-effect($color: $primary) {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba($color, 0.3);
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.6s,
+      height 0.6s;
+  }
+
+  &:active::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  @include reduced-motion {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Keyframe Animations
+// -----------------------------------------------------------------------------
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

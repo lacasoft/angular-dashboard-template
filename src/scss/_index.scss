@@ -1,0 +1,11 @@
+// =============================================================================
+// SCSS Index - Angular Starter Template
+// =============================================================================
+// Main entry point for component SCSS imports.
+// Use: @use 'scss' as *; (after configuring includePaths in angular.json)
+// =============================================================================
+
+// Forward all modules
+@forward 'variables';
+@forward 'variables-dark';
+@forward 'mixins';

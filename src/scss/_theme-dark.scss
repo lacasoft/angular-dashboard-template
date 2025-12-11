@@ -1,0 +1,802 @@
+// =============================================================================
+// Angular Starter Template - Dark Theme
+// =============================================================================
+// Based on Sneat Design System
+// =============================================================================
+
+@use 'variables' as *;
+@use 'variables-dark' as dark;
+
+// -----------------------------------------------------------------------------
+// Dark Theme Selector
+// -----------------------------------------------------------------------------
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  // ---------------------------------------------------------------------------
+  // CSS Custom Properties for Dark Theme
+  // ---------------------------------------------------------------------------
+  --body-bg: #{dark.$dark-body-bg};
+  --card-bg: #{dark.$dark-card-bg};
+  --menu-bg: #{dark.$dark-sidebar-bg};
+  --body-color: #{dark.$dark-body-color};
+  --heading-color: #{dark.$dark-heading-color};
+  --text-muted: #{dark.$dark-text-muted};
+  --border-color: #{dark.$dark-border-color};
+  --border-light: #{dark.$dark-border-light};
+
+  // ---------------------------------------------------------------------------
+  // Body & Root
+  // ---------------------------------------------------------------------------
+  body,
+  &.body {
+    background-color: dark.$dark-body-bg;
+    color: dark.$dark-body-color;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Typography
+  // ---------------------------------------------------------------------------
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    color: dark.$dark-heading-color;
+  }
+
+  .text-muted {
+    color: dark.$dark-text-muted !important;
+  }
+
+  .text-body {
+    color: dark.$dark-body-color !important;
+  }
+
+  a:not(.btn):not(.nav-link):not(.dropdown-item) {
+    color: dark.$dark-primary;
+
+    &:hover {
+      color: dark.$dark-primary-hover;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Cards
+  // ---------------------------------------------------------------------------
+  .card {
+    background-color: dark.$dark-card-bg;
+    border-color: dark.$dark-border-color;
+    box-shadow: dark.$dark-card-shadow;
+
+    .card-header {
+      background-color: transparent;
+      border-color: dark.$dark-border-color;
+    }
+
+    .card-footer {
+      background-color: transparent;
+      border-color: dark.$dark-border-color;
+    }
+  }
+
+  // Stat/Dashboard Cards
+  .stat-card {
+    background-color: dark.$dark-card-bg;
+    border-color: dark.$dark-border-color;
+    box-shadow: dark.$dark-card-shadow;
+
+    .stat-value {
+      color: dark.$dark-heading-color;
+    }
+
+    .stat-label {
+      color: dark.$dark-text-muted;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Forms
+  // ---------------------------------------------------------------------------
+  .form-control,
+  .form-select {
+    background-color: dark.$dark-input-bg;
+    border-color: dark.$dark-input-border;
+    color: dark.$dark-input-color;
+
+    &::placeholder {
+      color: dark.$dark-input-placeholder;
+    }
+
+    &:focus {
+      background-color: dark.$dark-input-bg;
+      border-color: dark.$dark-input-focus-border;
+      box-shadow: dark.$dark-input-focus-shadow;
+      color: dark.$dark-input-color;
+    }
+
+    &:disabled,
+    &[readonly] {
+      background-color: dark.$dark-input-disabled-bg;
+    }
+  }
+
+  .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%238b87a0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  }
+
+  .form-label {
+    color: dark.$dark-heading-color;
+  }
+
+  .form-check-input {
+    background-color: dark.$dark-input-bg;
+    border-color: dark.$dark-input-border;
+
+    &:checked {
+      background-color: dark.$dark-primary;
+      border-color: dark.$dark-primary;
+    }
+  }
+
+  .input-group-text {
+    background-color: dark.$dark-elevated-bg;
+    border-color: dark.$dark-input-border;
+    color: dark.$dark-text-muted;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Buttons
+  // ---------------------------------------------------------------------------
+  .btn-light {
+    background-color: dark.$dark-btn-light-bg;
+    border-color: dark.$dark-btn-light-border;
+    color: dark.$dark-btn-light-color;
+
+    &:hover {
+      background-color: dark.$dark-surface-bg;
+      border-color: dark.$dark-border-color;
+      color: dark.$dark-heading-color;
+    }
+  }
+
+  .btn-secondary {
+    background-color: dark.$dark-secondary;
+    border-color: dark.$dark-secondary;
+
+    &:hover {
+      background-color: dark.$dark-secondary-hover;
+      border-color: dark.$dark-secondary-hover;
+    }
+  }
+
+  .btn-outline-secondary {
+    border-color: dark.$dark-border-color;
+    color: dark.$dark-body-color;
+
+    &:hover {
+      background-color: dark.$dark-secondary-light;
+      border-color: dark.$dark-secondary;
+      color: dark.$dark-heading-color;
+    }
+  }
+
+  .btn-outline-primary {
+    color: dark.$dark-primary;
+    border-color: dark.$dark-primary;
+
+    &:hover {
+      background-color: dark.$dark-primary;
+      color: $white;
+    }
+  }
+
+  .btn-outline-success {
+    color: dark.$dark-success;
+    border-color: dark.$dark-success;
+
+    &:hover {
+      background-color: dark.$dark-success;
+      color: $white;
+    }
+  }
+
+  .btn-outline-danger {
+    color: dark.$dark-danger;
+    border-color: dark.$dark-danger;
+
+    &:hover {
+      background-color: dark.$dark-danger;
+      color: $white;
+    }
+  }
+
+  .btn-outline-warning {
+    color: dark.$dark-warning;
+    border-color: dark.$dark-warning;
+
+    &:hover {
+      background-color: dark.$dark-warning;
+      color: #000;
+    }
+  }
+
+  .btn-outline-info {
+    color: dark.$dark-info;
+    border-color: dark.$dark-info;
+
+    &:hover {
+      background-color: dark.$dark-info;
+      color: #000;
+    }
+  }
+
+  .btn-link {
+    color: dark.$dark-primary;
+
+    &:hover {
+      color: dark.$dark-primary-hover;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tables
+  // ---------------------------------------------------------------------------
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: #{dark.$dark-table-striped-bg};
+    --bs-table-hover-bg: #{dark.$dark-table-hover-bg};
+    --bs-table-hover-color: #{dark.$dark-heading-color};
+    color: dark.$dark-body-color;
+
+    > :not(caption) > * > * {
+      border-color: dark.$dark-table-border-color;
+    }
+
+    th {
+      color: dark.$dark-table-th-color;
+    }
+
+    td {
+      color: dark.$dark-body-color;
+    }
+
+    code {
+      background-color: dark.$dark-code-bg;
+      color: dark.$dark-code-color;
+    }
+  }
+
+  .table-hover > tbody > tr:hover {
+    --bs-table-accent-bg: #{dark.$dark-table-hover-bg};
+    color: dark.$dark-heading-color;
+  }
+
+  .table-secondary {
+    --bs-table-bg: #{dark.$dark-secondary-light};
+  }
+
+  // ---------------------------------------------------------------------------
+  // Badges - Label Style
+  // ---------------------------------------------------------------------------
+  .badge {
+    &.bg-primary {
+      background-color: dark.$dark-primary !important;
+    }
+
+    &.bg-secondary {
+      background-color: dark.$dark-secondary !important;
+    }
+
+    &.bg-success {
+      background-color: dark.$dark-success !important;
+    }
+
+    &.bg-danger {
+      background-color: dark.$dark-danger !important;
+    }
+
+    &.bg-warning {
+      background-color: dark.$dark-warning !important;
+      color: #000;
+    }
+
+    &.bg-info {
+      background-color: dark.$dark-info !important;
+      color: #000;
+    }
+
+    &.bg-dark {
+      background-color: dark.$dark-elevated-bg !important;
+      color: dark.$dark-heading-color;
+    }
+
+    &.bg-light {
+      background-color: dark.$dark-btn-light-bg !important;
+      color: dark.$dark-body-color;
+    }
+
+    // Label variants
+    &.bg-label-primary {
+      background-color: dark.$dark-badge-primary-bg !important;
+      color: dark.$dark-badge-primary-color !important;
+    }
+
+    &.bg-label-secondary {
+      background-color: dark.$dark-badge-secondary-bg !important;
+      color: dark.$dark-badge-secondary-color !important;
+    }
+
+    &.bg-label-success {
+      background-color: dark.$dark-badge-success-bg !important;
+      color: dark.$dark-badge-success-color !important;
+    }
+
+    &.bg-label-danger {
+      background-color: dark.$dark-badge-danger-bg !important;
+      color: dark.$dark-badge-danger-color !important;
+    }
+
+    &.bg-label-warning {
+      background-color: dark.$dark-badge-warning-bg !important;
+      color: dark.$dark-badge-warning-color !important;
+    }
+
+    &.bg-label-info {
+      background-color: dark.$dark-badge-info-bg !important;
+      color: dark.$dark-badge-info-color !important;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dropdowns
+  // ---------------------------------------------------------------------------
+  .dropdown-menu {
+    background-color: dark.$dark-dropdown-bg;
+    border-color: dark.$dark-dropdown-border;
+    box-shadow: dark.$dark-dropdown-shadow;
+
+    .dropdown-item {
+      color: dark.$dark-body-color;
+
+      &:hover,
+      &:focus {
+        background-color: dark.$dark-dropdown-link-hover-bg;
+        color: dark.$dark-primary;
+      }
+
+      &.active {
+        background-color: dark.$dark-primary;
+        color: $white;
+      }
+    }
+
+    .dropdown-header {
+      color: dark.$dark-text-muted;
+      border-color: dark.$dark-border-color;
+    }
+
+    .dropdown-divider {
+      border-color: dark.$dark-border-color;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Modals
+  // ---------------------------------------------------------------------------
+  .modal-content {
+    background-color: dark.$dark-modal-bg;
+    border-color: dark.$dark-border-color;
+
+    .modal-header {
+      border-color: dark.$dark-modal-header-border;
+
+      .modal-title {
+        color: dark.$dark-heading-color;
+      }
+
+      .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+      }
+    }
+
+    .modal-footer {
+      border-color: dark.$dark-modal-footer-border;
+    }
+  }
+
+  .modal-backdrop {
+    background-color: dark.$dark-modal-backdrop;
+  }
+
+  // Confirmation Modal
+  .confirmation-modal {
+    .modal-content {
+      background-color: dark.$dark-modal-bg;
+    }
+
+    .modal-title {
+      color: dark.$dark-heading-color;
+    }
+
+    .modal-message {
+      color: dark.$dark-text-muted;
+    }
+
+    .modal-close-btn {
+      filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    .confirmation-icon-wrapper {
+      &.bg-label-danger {
+        background-color: dark.$dark-danger-light;
+      }
+
+      &.bg-label-success {
+        background-color: dark.$dark-success-light;
+      }
+
+      &.bg-label-warning {
+        background-color: dark.$dark-warning-light;
+      }
+
+      &.bg-label-info {
+        background-color: dark.$dark-info-light;
+      }
+
+      &.bg-label-primary {
+        background-color: dark.$dark-primary-light;
+      }
+    }
+
+    .alert {
+      background-color: dark.$dark-elevated-bg;
+      color: dark.$dark-text-muted;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pagination
+  // ---------------------------------------------------------------------------
+  .pagination {
+    .page-link {
+      background-color: dark.$dark-pagination-bg;
+      border-color: dark.$dark-pagination-border;
+      color: dark.$dark-body-color;
+
+      &:hover {
+        background-color: dark.$dark-pagination-hover-bg;
+        border-color: dark.$dark-pagination-border;
+        color: dark.$dark-primary;
+      }
+    }
+
+    .page-item {
+      &.active .page-link {
+        background-color: dark.$dark-pagination-active-bg;
+        border-color: dark.$dark-pagination-active-bg;
+        color: $white;
+      }
+
+      &.disabled .page-link {
+        background-color: dark.$dark-pagination-disabled-bg;
+        border-color: dark.$dark-pagination-border;
+        color: dark.$dark-pagination-disabled-color;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Alerts
+  // ---------------------------------------------------------------------------
+  .alert-primary {
+    background-color: dark.$dark-primary-light;
+    border-color: dark.$dark-primary;
+    color: dark.$dark-primary;
+  }
+
+  .alert-success {
+    background-color: dark.$dark-success-light;
+    border-color: dark.$dark-success;
+    color: dark.$dark-success;
+  }
+
+  .alert-danger {
+    background-color: dark.$dark-danger-light;
+    border-color: dark.$dark-danger;
+    color: dark.$dark-danger;
+  }
+
+  .alert-warning {
+    background-color: dark.$dark-warning-light;
+    border-color: dark.$dark-warning;
+    color: dark.$dark-warning;
+  }
+
+  .alert-info {
+    background-color: dark.$dark-info-light;
+    border-color: dark.$dark-info;
+    color: dark.$dark-info;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sidebar
+  // ---------------------------------------------------------------------------
+  .sidebar {
+    background-color: dark.$dark-sidebar-bg;
+    border-color: dark.$dark-sidebar-border;
+
+    .menu-item {
+      &:hover {
+        background-color: dark.$dark-menu-item-hover-bg;
+      }
+
+      &.active {
+        background-color: dark.$dark-menu-item-active-bg;
+        color: $white;
+      }
+    }
+
+    .menu-link {
+      color: dark.$dark-sidebar-color;
+    }
+
+    .menu-header {
+      color: dark.$dark-text-muted;
+    }
+
+    .app-brand-text {
+      color: dark.$dark-heading-color;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navbar
+  // ---------------------------------------------------------------------------
+  .navbar {
+    background-color: dark.$dark-navbar-bg;
+    box-shadow: dark.$dark-navbar-shadow;
+
+    .navbar-toggler {
+      color: dark.$dark-body-color;
+
+      &:hover {
+        color: dark.$dark-heading-color;
+        background-color: dark.$dark-menu-item-hover-bg;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Background Utilities
+  // ---------------------------------------------------------------------------
+  .bg-white {
+    background-color: dark.$dark-card-bg !important;
+  }
+
+  .bg-light {
+    background-color: dark.$dark-elevated-bg !important;
+  }
+
+  .bg-body {
+    background-color: dark.$dark-body-bg !important;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Borders
+  // ---------------------------------------------------------------------------
+  .border {
+    border-color: dark.$dark-border-color !important;
+  }
+
+  .border-top,
+  .border-bottom,
+  .border-start,
+  .border-end {
+    border-color: dark.$dark-border-color !important;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Scrollbar
+  // ---------------------------------------------------------------------------
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: dark.$dark-scrollbar-track;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: dark.$dark-scrollbar-thumb;
+    border-radius: 4px;
+
+    &:hover {
+      background: dark.$dark-scrollbar-thumb-hover;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Auth Pages
+  // ---------------------------------------------------------------------------
+  .auth-page {
+    background-color: dark.$dark-body-bg;
+  }
+
+  .auth-card {
+    background-color: dark.$dark-card-bg;
+    box-shadow: dark.$dark-card-shadow;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Code
+  // ---------------------------------------------------------------------------
+  code {
+    background-color: dark.$dark-code-bg;
+    color: dark.$dark-code-color;
+  }
+
+  pre {
+    background-color: dark.$dark-code-bg;
+    color: dark.$dark-body-color;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Misc
+  // ---------------------------------------------------------------------------
+  hr {
+    border-color: dark.$dark-border-color;
+  }
+
+  .text-dark {
+    color: dark.$dark-heading-color !important;
+  }
+
+  .shadow,
+  .shadow-sm,
+  .shadow-lg {
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.35) !important;
+  }
+
+  // Statistics cards backgrounds
+  .bg-success {
+    background-color: dark.$dark-success !important;
+  }
+
+  .bg-danger {
+    background-color: dark.$dark-danger !important;
+  }
+
+  .bg-warning {
+    background-color: dark.$dark-warning !important;
+  }
+
+  .bg-info {
+    background-color: dark.$dark-info !important;
+  }
+
+  .bg-primary {
+    background-color: dark.$dark-primary !important;
+  }
+
+  .bg-secondary {
+    background-color: dark.$dark-secondary !important;
+  }
+
+  // Text colors
+  .text-primary {
+    color: dark.$dark-primary !important;
+  }
+
+  .text-success {
+    color: dark.$dark-success !important;
+  }
+
+  .text-danger {
+    color: dark.$dark-danger !important;
+  }
+
+  .text-warning {
+    color: dark.$dark-warning !important;
+  }
+
+  .text-info {
+    color: dark.$dark-info !important;
+  }
+
+  .text-secondary {
+    color: dark.$dark-secondary !important;
+  }
+
+  // Border colors
+  .border-success {
+    border-color: dark.$dark-success !important;
+  }
+
+  .border-danger {
+    border-color: dark.$dark-danger !important;
+  }
+
+  .border-warning {
+    border-color: dark.$dark-warning !important;
+  }
+
+  .border-info {
+    border-color: dark.$dark-info !important;
+  }
+
+  .border-primary {
+    border-color: dark.$dark-primary !important;
+  }
+
+  .border-secondary {
+    border-color: dark.$dark-secondary !important;
+  }
+
+  // User avatar
+  .user-avatar {
+    background-color: dark.$dark-primary-light;
+    color: dark.$dark-primary;
+  }
+
+  // Invalid feedback
+  .invalid-feedback {
+    color: dark.$dark-danger;
+  }
+
+  .is-invalid {
+    border-color: dark.$dark-danger !important;
+  }
+
+  // Toast notifications
+  .toast {
+    background-color: dark.$dark-card-bg;
+    border-color: dark.$dark-border-color;
+    color: dark.$dark-body-color;
+
+    .toast-header {
+      background-color: dark.$dark-elevated-bg;
+      border-color: dark.$dark-border-color;
+      color: dark.$dark-heading-color;
+
+      .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+      }
+    }
+  }
+
+  // Spinner
+  .spinner-border {
+    color: dark.$dark-primary;
+  }
+
+  // Loading spinner component
+  .loading-spinner {
+    .spinner-border {
+      color: dark.$dark-primary;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Theme Transition
+// -----------------------------------------------------------------------------
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out,
+    color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out !important;
+}
